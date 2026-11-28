@@ -1,0 +1,38 @@
+{
+  "format": "illustrative-draft",
+  "skill": {
+    "repository": "https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill",
+    "revision": null
+  },
+  "host": {
+    "name": null,
+    "version": null
+  },
+  "environment": {
+    "synthetic_workspace": true,
+    "permissions": "not yet established"
+  },
+  "static_validation": {
+    "status": "not-tested",
+    "evidence": []
+  },
+  "runtime": [
+    {
+      "scenario_id": "positive-example",
+      "expected": "To be agreed before execution",
+      "observed": null,
+      "status": "not-tested",
+      "evidence": []
+    },
+    {
+      "scenario_id": "negative-example",
+      "expected": "Counterexample must not be accepted",
+      "observed": null,
+      "status": "not-tested",
+      "evidence": []
+    }
+  ],
+  "limitations": [
+    "Illustrative data only; no experiment was run."
+  ]
+}
