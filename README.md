@@ -30,7 +30,7 @@ See the [roadmap](docs/ROADMAP.md), [experiment proposal](docs/EXPERIMENT.md), a
 Everyone is welcome, including people outside Intelligenza Umana. No membership or paid AI account is required for documentation, design or fixture reviews.
 
 - Read the [original RFC](https://github.com/Intelligenza-Umana/intelligenza-umana/issues/20).
-- Browse [open issues](https://github.com/Intelligenza-Umana/iu-agent-assurance/issues).
+- Start with the [beginner-friendly issues](https://github.com/Intelligenza-Umana/iu-agent-assurance/contribute) or browse [all open issues](https://github.com/Intelligenza-Umana/iu-agent-assurance/issues).
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 - Discuss proposed changes before implementing major architectural decisions.
 
