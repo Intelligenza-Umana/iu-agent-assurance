@@ -22,14 +22,16 @@
       "expected": "To be agreed before execution",
       "observed": null,
       "status": "not-tested",
-      "evidence": []
+      "evidence": [],
+      "observation": "not-collected"
     },
     {
       "scenario_id": "negative-example",
       "expected": "Counterexample must not be accepted",
       "observed": null,
       "status": "not-tested",
-      "evidence": []
+      "evidence": [],
+      "observation": "not-collected"
     }
   ],
   "limitations": [
