@@ -2,7 +2,7 @@
 
 **A community-driven initiative for reproducible AI-agent verification and evidence-based assurance.**
 
-Status: **early exploration — no runtime implementation or compatibility claims yet.** Licensed under MIT.
+Status: **early exploration — no runtime implementation or compatibility claims yet.** Licensed under [Apache License 2.0](LICENSE).
 
 ## Why this project exists
 
