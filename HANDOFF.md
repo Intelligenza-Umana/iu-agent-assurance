@@ -11,3 +11,6 @@ Repository initialized with community documentation, an exploratory roadmap and 
 
 ## Verification
 Documentation and example only. No agent runtime test has been performed. Architecture and implementation language remain open.
+## Evidence observation proposal — issue #2
+
+Added a proposed `observation` state to the experiment guidance and illustrative runtime records, separating evidence collection from the scenario outcome. Positive, negative and not-yet-run fictional records show the distinction. The proposal remains open; no schema or validator contract was accepted, and no runtime experiment or tests were run. No change to the Skill Validator project. Next: discuss the field vocabulary and consistency rules with contributors before implementation.
