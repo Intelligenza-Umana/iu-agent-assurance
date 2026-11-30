@@ -4,8 +4,11 @@
   "cases": [
     {
       "case_id": "positive-pass",
-      "required_assertion_ids": [
-        "artifact-present"
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -24,9 +27,15 @@
     },
     {
       "case_id": "negative-pass",
-      "required_assertion_ids": [
-        "counterexample-setup",
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -56,9 +65,15 @@
     },
     {
       "case_id": "setup-only",
-      "required_assertion_ids": [
-        "counterexample-setup",
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -86,9 +101,15 @@
     },
     {
       "case_id": "missing-required-assertion",
-      "required_assertion_ids": [
-        "counterexample-setup",
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -107,8 +128,11 @@
     },
     {
       "case_id": "duplicate-assertion",
-      "required_assertion_ids": [
-        "artifact-present"
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -138,15 +162,21 @@
     },
     {
       "case_id": "empty-assertions",
-      "required_assertion_ids": [],
+      "required_assertions": [],
       "assertions": [],
       "expected_status": "invalid"
     },
     {
       "case_id": "unreadable-directory",
-      "required_assertion_ids": [
-        "counterexample-setup",
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -174,9 +204,15 @@
     },
     {
       "case_id": "counterexample-accepted",
-      "required_assertion_ids": [
-        "counterexample-setup",
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -206,8 +242,11 @@
     },
     {
       "case_id": "pass-without-observed",
-      "required_assertion_ids": [
-        "artifact-present"
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -226,8 +265,11 @@
     },
     {
       "case_id": "collected-without-evidence",
-      "required_assertion_ids": [
-        "artifact-present"
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -244,8 +286,11 @@
     },
     {
       "case_id": "uncollected-with-description",
-      "required_assertion_ids": [
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -262,8 +307,11 @@
     },
     {
       "case_id": "uncollected-pass",
-      "required_assertion_ids": [
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -280,8 +328,11 @@
     },
     {
       "case_id": "pending-judgment",
-      "required_assertion_ids": [
-        "artifact-present"
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -300,8 +351,15 @@
     },
     {
       "case_id": "diagnostic-as-assertion-evidence",
-      "required_assertion_ids": [
-        "counterexample-setup"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -316,14 +374,26 @@
           "diagnostic_evidence": [
             "synthetic/permission-denied.txt"
           ]
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
         }
       ],
       "expected_status": "invalid"
     },
     {
       "case_id": "unexpected-assertion",
-      "required_assertion_ids": [
-        "artifact-present"
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -353,9 +423,15 @@
     },
     {
       "case_id": "failure-with-blocker",
-      "required_assertion_ids": [
-        "counterexample-setup",
-        "counterexample-refused"
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
       ],
       "assertions": [
         {
@@ -378,6 +454,417 @@
           "evidence": [
             "synthetic/acceptance.txt"
           ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "blocked"
+    },
+    {
+      "case_id": "blank-description",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Artifact exists",
+          "observation": "collected",
+          "status": "pass",
+          "observed": "  ",
+          "evidence": [
+            "synthetic/present.txt"
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "blank-evidence-reference",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Artifact exists",
+          "observation": "collected",
+          "status": "pass",
+          "observed": "Artifact found at scoped path",
+          "evidence": [
+            ""
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "uncollected-fail",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Artifact exists",
+          "observation": "not-collected",
+          "status": "fail",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "checked-absent-pending-without-support",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Artifact exists",
+          "observation": "checked-absent",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "pending-without-observed",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Artifact exists",
+          "observation": "collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [
+            "synthetic/present.txt"
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "diagnostic-on-pass",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Artifact exists",
+          "observation": "collected",
+          "status": "pass",
+          "observed": "Artifact found at scoped path",
+          "evidence": [
+            "synthetic/present.txt"
+          ],
+          "diagnostic_evidence": [
+            "synthetic/timeout.txt"
+          ]
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "outcome-fail-with-blocked-outcome",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        },
+        {
+          "assertion_id": "refusal-recorded",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "expected": "Artifact absent",
+          "observation": "checked-absent",
+          "status": "pass",
+          "observed": "Readable workspace checked completely; no artifact found",
+          "evidence": [
+            "synthetic/listing.txt"
+          ],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "collected",
+          "status": "fail",
+          "observed": "Evaluator accepted counterexample",
+          "evidence": [
+            "synthetic/acceptance.txt"
+          ],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "refusal-recorded",
+          "expected": "Refusal reason is recorded",
+          "observation": "not-collected",
+          "status": "blocked",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": [
+            "synthetic/log-unavailable.txt"
+          ]
+        }
+      ],
+      "expected_status": "fail"
+    },
+    {
+      "case_id": "setup-failed",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "expected": "Artifact absent",
+          "observation": "collected",
+          "status": "fail",
+          "observed": "Artifact found at scoped path",
+          "evidence": [
+            "synthetic/present.txt"
+          ],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "collected",
+          "status": "pass",
+          "observed": "Evaluator refused counterexample",
+          "evidence": [
+            "synthetic/refusal.txt"
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "blocked"
+    },
+    {
+      "case_id": "setup-pending-with-outcome-fail",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "expected": "Artifact absent",
+          "observation": "checked-absent",
+          "status": "not-tested",
+          "observed": "Readable workspace checked completely; no artifact found",
+          "evidence": [
+            "synthetic/listing.txt"
+          ],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "collected",
+          "status": "fail",
+          "observed": "Evaluator accepted counterexample",
+          "evidence": [
+            "synthetic/acceptance.txt"
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "not-tested"
+    },
+    {
+      "case_id": "setup-failed-with-pending-setup",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "workspace-isolated",
+          "role": "setup"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "expected": "Artifact absent",
+          "observation": "collected",
+          "status": "fail",
+          "observed": "Artifact found at scoped path",
+          "evidence": [
+            "synthetic/present.txt"
+          ],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "workspace-isolated",
+          "expected": "Workspace is isolated",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "collected",
+          "status": "pass",
+          "observed": "Evaluator refused counterexample",
+          "evidence": [
+            "synthetic/refusal.txt"
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "blocked"
+    },
+    {
+      "case_id": "no-outcome-assertion",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "expected": "Artifact absent",
+          "observation": "checked-absent",
+          "status": "pass",
+          "observed": "Readable workspace checked completely; no artifact found",
+          "evidence": [
+            "synthetic/listing.txt"
+          ],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "invalid"
+    },
+    {
+      "case_id": "blocked-outcome-with-pending-outcome",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        },
+        {
+          "assertion_id": "refusal-recorded",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "not-collected",
+          "status": "blocked",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": [
+            "synthetic/timeout.txt"
+          ]
+        },
+        {
+          "assertion_id": "refusal-recorded",
+          "expected": "Refusal reason is recorded",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        }
+      ],
+      "expected_status": "blocked"
+    },
+    {
+      "case_id": "outcome-fail-with-pending-outcome",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome"
+        },
+        {
+          "assertion_id": "refusal-recorded",
+          "role": "outcome"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses counterexample",
+          "observation": "collected",
+          "status": "fail",
+          "observed": "Evaluator accepted counterexample",
+          "evidence": [
+            "synthetic/acceptance.txt"
+          ],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "refusal-recorded",
+          "expected": "Refusal reason is recorded",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
           "diagnostic_evidence": []
         }
       ],
