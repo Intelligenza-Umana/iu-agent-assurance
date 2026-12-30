@@ -8,13 +8,18 @@ Run from the repository root:
 
     python examples/check_evidence_cases.py
 
-It does three things:
+It does four things:
 1. Compares each case with the draft rules.
-2. Counts the field combinations that the rules accept for one assertion.
-3. Changes one rule at a time and lists the cases that notice the change.
+2. Compares the illustrative record with the scenario definitions (IDs and
+   expected conditions). It does not check a pinned revision.
+3. Counts the field combinations that the rules accept for one assertion.
+4. Changes one rule at a time and lists the cases that notice the change.
 
-The exit code is 1 if a case differs, a count changes, or no case notices a
-changed rule.
+`blocked` is accepted without diagnostic evidence. That says nothing about
+whether the obstacle was real; a human reviewer confirms it.
+
+The exit code is 1 if a case or scenario differs, a count changes, or no case
+notices a changed rule.
 """
 import json
 import sys
@@ -158,6 +163,15 @@ def accepted(diagnostics):
     return count
 
 
+def matches_definition(run, definitions):
+    """Same required IDs and expected conditions, and valid roles with an outcome."""
+    required = definitions.get(run["scenario_id"], [])
+    declared = sorted((r["assertion_id"], r["expected"]) for r in required)
+    recorded = sorted((a["assertion_id"], a["expected"]) for a in run["assertions"])
+    roles = {r["role"] for r in required}
+    return declared == recorded and "outcome" in roles and roles <= set(ROLES)
+
+
 def main():
     path = Path(__file__).with_name("evidence-cases.example.json")
     cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
@@ -173,6 +187,14 @@ def main():
             print(f"DIFFERS {case['case_id']}: "
                   f"expected {case['expected_status']}, got {got}")
     print(f"cases: {matched} of {len(cases)} match the draft rules")
+
+    record = json.loads(path.with_name("evidence.example.json").read_text(encoding="utf-8"))
+    scenarios = json.loads(path.with_name("scenarios.example.json").read_text(encoding="utf-8"))
+    definitions = {s["scenario_id"]: s["required_assertions"] for s in scenarios["scenarios"]}
+    same = sum(matches_definition(run, definitions) for run in record["runtime"])
+    ok = ok and same == len(record["runtime"])
+    print(f"illustrative record: {same} of {len(record['runtime'])} "
+          "scenarios match their definitions")
 
     plain, with_diagnostics = accepted([]), accepted(["reference"])
     ok = ok and (plain, with_diagnostics) == (10, 3)

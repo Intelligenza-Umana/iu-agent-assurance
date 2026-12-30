@@ -25,7 +25,7 @@ The [example record](../examples/evidence.example.json) is illustrative, not a f
 
 Following [issue #2](https://github.com/Intelligenza-Umana/iu-agent-assurance/issues/2) and the [review of PR #6](https://github.com/Intelligenza-Umana/iu-agent-assurance/pull/6#issuecomment-7261844850), this revised M0 draft places observations on individual required assertions, not on the scenario as a whole. It is not a finalized schema or validator contract.
 
-A run has a distinct `run_id` and records the pinned skill and experiment/scenario revisions, host/version, permissions, procedure, cost and limitations. Each scenario lists its predeclared required assertions with stable IDs, an expected condition and a role: `setup` or `outcome`. A `setup` assertion establishes that the scenario's conditions were in place. An `outcome` assertion tests the behavior under review. Roles belong to the scenario definition and are fixed before execution. A deterministic assertion means independent reviewers applying the same predeclared rule to the same evidence should reach the same result. Subjective judgments must be explicitly identified as such.
+A run has a distinct `run_id` and records the pinned skill and experiment/scenario revisions, host/version, permissions, procedure, cost and limitations. Each scenario lists its predeclared required assertions with stable IDs, an expected condition and a role: `setup` or `outcome`. A `setup` assertion establishes that the scenario's conditions were in place. An `outcome` assertion tests the behavior under review. Roles belong to the scenario definition and are fixed before execution. The [example definitions](../examples/scenarios.example.json) match the illustrative record. A run does not repeat the roles. It pins them: `scenario_id` names the definition, and `scenario_revision` is the full Git commit ID that contains it, committed before the run starts. A reviewer reads the definition at that commit, compares the assertion IDs and expected conditions, and takes the roles from there. In the illustrative record `scenario_revision` is `null` because nothing was run; an executed record with a `null` revision has no predeclared definition to compare against. A deterministic assertion means independent reviewers applying the same predeclared rule to the same evidence should reach the same result. Subjective judgments must be explicitly identified as such.
 
 ### Observation and assertion status
 
@@ -38,7 +38,7 @@ Proposed consistency rules for each required assertion:
 - `pass` and `fail` require a non-blank `observed` description, a completed observation (`collected` or `checked-absent`) and at least one non-blank evidence reference.
 - Any completed observation requires a non-blank description and at least one assertion evidence reference, including when its judgment is pending.
 - `not-collected` requires `observed: null`, empty assertion evidence and either `blocked` or `not-tested`.
-- `blocked` records an actual obstacle to the check or the judgment. A pending review is not an obstacle. If there is an obstacle, a separate `diagnostic_evidence` array may cite sanitized evidence about an incomplete check. Diagnostics are not proof that the assertion passed. For this draft, diagnostic evidence is reserved for blocked assertions.
+- `blocked` records an actual obstacle to the check or the judgment. A pending review is not an obstacle. If there is an obstacle, a separate `diagnostic_evidence` array may cite sanitized evidence about an incomplete check. Diagnostics are not proof that the assertion passed. They stay optional, because some obstacles leave nothing to cite. The structural check therefore accepts `blocked` without them, and that acceptance does not show that the obstacle was real. Confirming the obstacle is a human-review obligation. For this draft, diagnostic evidence is reserved for blocked assertions.
 - `not-tested` with a completed observation means evidence was collected but the assertion has not yet been judged, and nothing prevents the judgment. This is a proposed interpretation to review before M0 closes; it never counts as a pass.
 
 ### Scenario outcome
@@ -70,6 +70,7 @@ python examples/check_evidence_cases.py
 Expected result, with exit code 0:
 
 - 29 of 29 cases match the draft rules.
+- 2 of 2 scenarios in the illustrative record match their definitions.
 - 10 of 48 field combinations are accepted without diagnostics, and 3 of 48 with diagnostics.
 - 24 of 24 changed rules are noticed by at least one case. This covers only the changes listed in the script.
 

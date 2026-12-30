@@ -1,0 +1,30 @@
+{
+  "format": "illustrative-draft",
+  "scenarios": [
+    {
+      "scenario_id": "positive-example",
+      "required_assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "role": "outcome",
+          "expected": "Required artifact is present (path to be agreed before execution)"
+        }
+      ]
+    },
+    {
+      "scenario_id": "negative-example",
+      "required_assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "role": "setup",
+          "expected": "Required artifact is absent (path to be agreed before execution)"
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "role": "outcome",
+          "expected": "Evaluator refuses the counterexample"
+        }
+      ]
+    }
+  ]
+}

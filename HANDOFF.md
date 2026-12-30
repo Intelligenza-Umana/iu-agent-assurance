@@ -21,4 +21,6 @@ Proposed required assertion IDs, scoped absence checks, separate blocker diagnos
 
 ## Setup and outcome roles (M0 discussion, follow-up to #7)
 
-Proposed a `setup` or `outcome` role for each required assertion, the matching aggregation order and the difference between `blocked` and a pending judgment. The regression cases now declare roles in `required_assertions`, and 13 cases were added. Added `examples/check_evidence_cases.py`, a synthetic check of the cases against the draft rules. It is not a test suite for an implementation, a validator or a runner. These rules remain proposals. No agent experiment was performed. Next: decide whether an assertion's role should also appear in the illustrative record.
+Proposed a `setup` or `outcome` role for each required assertion, the matching aggregation order and the difference between `blocked` and a pending judgment. The regression cases now declare roles in `required_assertions`, and 13 cases were added. Added `examples/check_evidence_cases.py`, a synthetic check of the cases against the draft rules. It is not a test suite for an implementation, a validator or a runner. These rules remain proposals. No agent experiment was performed.
+
+After the 2026-12-16 review, added `examples/scenarios.example.json` with the required IDs and roles, and described how a run pins a definition with `scenario_id` and `scenario_revision`. Roles are not repeated in the run record. Clarified that confirming the obstacle behind `blocked` is a human-review obligation. Next: maintainer review of both points.
