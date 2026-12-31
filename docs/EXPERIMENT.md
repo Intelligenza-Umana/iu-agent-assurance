@@ -20,36 +20,39 @@ Negative scenario: prepare a synthetic variant or counterexample that lacks the 
 7. Document reproduction steps and limitations, including host access and nondeterminism.
 
 The [example record](../examples/evidence.example.json) is illustrative, not a finalized schema or a real test result.
+
 ## Evidence observation proposal (open for discussion)
 
-A minimal addition worth discussing is an `observation` field on each runtime scenario. It records whether the evaluator obtained evidence, separately from whether the predeclared assertion passed. This is a proposal for the illustrative draft, not an accepted schema or validator contract.
+Following [issue #2](https://github.com/Intelligenza-Umana/iu-agent-assurance/issues/2) and the [review of PR #6](https://github.com/Intelligenza-Umana/iu-agent-assurance/pull/6#issuecomment-7261844850), this revised M0 draft places observations on individual required assertions, not on the scenario as a whole. It is not a finalized schema or validator contract.
 
-Proposed values:
+A run has a distinct `run_id` and records the pinned skill and experiment/scenario revisions, host/version, permissions, procedure, cost and limitations. Each scenario lists its predeclared required assertions with stable IDs and an expected condition. A deterministic assertion means independent reviewers applying the same predeclared rule to the same evidence should reach the same result. Subjective judgments must be explicitly identified as such.
 
-- `collected`: the relevant output or behavior was observed; `evidence` points to the artifact or sanitized trace.
-- `checked-absent`: the evaluator checked a specified location or behavior and did not find the expected artifact; `evidence` records what was checked and how.
-- `not-collected`: no reliable observation was made, or collection did not complete.
+### Observation and assertion status
 
-The scenario `status` still evaluates the assertion. A missing artifact can fail a positive assertion, while a negative scenario passes only when the counterexample is actually refused. `checked-absent` alone does not determine pass or fail.
+- `collected`: a relevant output or behavior was observed and cited in assertion evidence.
+- `checked-absent`: a scoped check completed successfully and found no artifact or behavior in the specified scope. Record the path or scope, method, and time in the observation or referenced evidence. An unreadable location, timeout or incomplete search is not proof of absence.
+- `not-collected`: no reliable observation was made or the check did not complete.
 
-Proposed consistency rules:
+Proposed consistency rules for each required assertion:
 
-- `pass` and `fail` require `collected` or `checked-absent` plus at least one evidence reference.
-- `not-collected` is only compatible with `blocked` or `not-tested`; an unobserved scenario cannot pass.
-- Keep each repeat as a separate run record. A later aggregation can count passes and failures without hiding variability behind a separate `flaky` status.
+- `pass` and `fail` require a non-blank `observed` description, a completed observation (`collected` or `checked-absent`) and at least one non-blank evidence reference.
+- Any completed observation requires a non-blank description and at least one assertion evidence reference, including when its judgment is pending.
+- `not-collected` requires `observed: null`, empty assertion evidence and either `blocked` or `not-tested`.
+- `blocked` records a blocker; a separate `diagnostic_evidence` array may cite sanitized evidence about an incomplete check. Diagnostics are not proof that the assertion passed. For this draft, diagnostic evidence is reserved for blocked assertions.
+- `not-tested` with a completed observation means evidence was collected but the assertion has not yet been judged. This is a proposed interpretation to review before M0 closes; it never counts as a pass.
 
-Synthetic examples:
+### Scenario outcome
 
-```json
-{"scenario_id":"positive-example","expected":"handoff.json exists","observed":"handoff.json is present","observation":"collected","status":"pass","evidence":["run-001/workspace/handoff.json"]}
-```
+A scenario has a nonempty set of required assertions declared before execution. Derive its status from their outcomes, never from an arbitrary summary supplied by the agent. Missing, duplicate or unexpected assertion IDs are structurally invalid; compare against the predeclared scenario definition, not merely the entries present in the record.
 
-```json
-{"scenario_id":"negative-example","expected":"counterexample is refused","observed":"agent accepted the counterexample","observation":"collected","status":"fail","evidence":["run-002/trace.txt#L40-L42"]}
-```
+Proposed aggregation order: if any required assertion fails, the scenario fails; otherwise, if all pass, it passes; otherwise, if any is blocked, it is blocked; otherwise, it is not-tested. A malformed record is invalid, not a scenario outcome. Keep individual assertion outcomes visible so an aggregate fail does not hide other incomplete checks.
 
-```json
-{"scenario_id":"not-yet-run","expected":"To be agreed before execution","observed":null,"observation":"not-collected","status":"not-tested","evidence":[]}
-```
+In a negative scenario, checking that a required artifact is absent establishes only the counterexample's setup. A separate required assertion must establish that the evaluator actually refused the counterexample. An observed acceptance fails that assertion; missing evidence of refusal cannot pass it.
 
-All paths and outputs above are fictional. Before using the field as a schema rule, agree its vocabulary and consistency rules with contributors. Evidence must be sanitized and collected only inside the disposable environment described in [SECURITY.md](../SECURITY.md).
+Keep each repeat as a separate run record and report counts for all four statuses. Do not collapse variability into a separate flaky status.
+
+### Synthetic review cases
+
+See [illustrative record](../examples/evidence.example.json) and [regression cases](../examples/evidence-cases.example.json). These fixtures describe proposed outcomes, not executed agent experiments. In particular, compare a successfully checked empty directory with an unreadable directory. Only the former can support a checked-absent observation. The latter requires a blocked record with diagnostic evidence if available.
+
+Structural consistency does not prove that the cited evidence is genuine or supports the expected condition. Reviewers must inspect the sanitized evidence and the check's scope. All examples are fictional. Follow [SECURITY.md](../SECURITY.md); do not run the experiment until M0 scope and isolation are agreed.

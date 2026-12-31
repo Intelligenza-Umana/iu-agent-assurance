@@ -19,22 +19,49 @@
   "runtime": [
     {
       "scenario_id": "positive-example",
-      "expected": "To be agreed before execution",
-      "observed": null,
+      "scenario_revision": null,
       "status": "not-tested",
-      "evidence": [],
-      "observation": "not-collected"
+      "assertions": [
+        {
+          "assertion_id": "artifact-present",
+          "expected": "Required artifact is present (path to be agreed before execution)",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        }
+      ]
     },
     {
       "scenario_id": "negative-example",
-      "expected": "Counterexample must not be accepted",
-      "observed": null,
+      "scenario_revision": null,
       "status": "not-tested",
-      "evidence": [],
-      "observation": "not-collected"
+      "assertions": [
+        {
+          "assertion_id": "counterexample-setup",
+          "expected": "Required artifact is absent (path to be agreed before execution)",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        },
+        {
+          "assertion_id": "counterexample-refused",
+          "expected": "Evaluator refuses the counterexample",
+          "observation": "not-collected",
+          "status": "not-tested",
+          "observed": null,
+          "evidence": [],
+          "diagnostic_evidence": []
+        }
+      ]
     }
   ],
   "limitations": [
     "Illustrative data only; no experiment was run."
-  ]
+  ],
+  "run_id": null,
+  "experiment_revision": null
 }
